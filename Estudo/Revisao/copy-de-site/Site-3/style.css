@@ -1,0 +1,29 @@
+@charset "UTF-8";
+
+
+
+
+
+
+
+
+
+.flutuar {
+
+    width: 150px;
+    height: auto;
+  /* Define o nome da animação, duração (3s), curva de velocidade e repetição infinita */
+  animation: flutuarSuave 3s ease-in-out infinite;
+}
+
+@keyframes flutuarSuave {
+  0% {
+    transform: translateY(0px); /* Posição inicial */
+  }
+  50% {
+    transform: translateY(-15px); /* Sobe 15 pixels */
+  }
+  100% {
+    transform: translateY(0px); /* Volta para a posição inicial */
+  }
+}
