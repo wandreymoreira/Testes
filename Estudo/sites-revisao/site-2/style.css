@@ -9,6 +9,7 @@
     --color-background: #FCDB67;
     --color-title: #1F1F1F;
     --color-background-btn: #1F1F1F;
+    --color-background-white: #FEFAF6;
     
     --spacing-8: 0.5rem;    /* 8px */
   --spacing-16: 1rem;     /* 16px */
@@ -31,18 +32,20 @@
     padding: 0;
     box-sizing: border-box;
 }
-body {
-    background-color: var(--color-background);
-}
+
 
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--spacing-24);
-    max-width: 1200px;
-    margin: 0 auto;
+background-color: var(--color-background); 
     
+}
+
+.header__container {
+display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-24);
+  max-width: 1200px; /* Limita apenas o conteúdo */
+  margin: 0 auto;    /* Centraliza o conteúdo */
 }
 
 .header__logo-link {
@@ -126,17 +129,20 @@ body {
 }
 
 .hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
+  background-color: var(--color-background);
 }
 
 .hero__container {
   flex: 1;
+}
+
+.hero__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
 }
 
 .hero__title {
@@ -199,4 +205,85 @@ body {
   display: block;
   border-radius: 20px;
   border: 10px solid var(--color-background-btn);
+}
+
+.service {
+  background-color: var(--color-background-white);
+  padding: 4rem 1.5rem;
+}
+
+.service__container {
+  max-width: 1200px; 
+  margin: 0 auto;
+}
+
+.service__title {
+
+}
+
+.service__container-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-16);
+}
+
+
+.service__card {
+
+}
+
+.service__card:hover {
+
+}
+
+.service__card-img-box {
+
+}
+
+.service__card-img-box--amarelo {
+  background-color: var(--color-background);
+}
+
+.service__card-img-box--azul {
+
+}
+
+.service__card-img-box--verde {
+
+}
+
+.service__card-img-box--roxo {
+
+}
+
+.service__card-img-box--laranja {
+
+}
+
+.service__card-img-box--rosa {
+
+}
+
+.service__card-img {
+
+}
+
+.service__card-content {
+
+}
+
+.service__card-title {
+
+}
+
+.service__card-desc {
+
+}
+
+.service__card-btn {
+
+}
+
+.service__card-btn:hover {
+
 }
