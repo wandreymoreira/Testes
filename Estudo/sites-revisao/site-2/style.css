@@ -1,0 +1,202 @@
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Space+Grotesk:wght@300..700&display=swap');
+
+:root {
+    --font-Headings: "Space Grotesk", sans-serif;
+    --font-body: "Mulish", sans-serif;
+
+    --color-background: #FCDB67;
+    --color-title: #1F1F1F;
+    --color-background-btn: #1F1F1F;
+    
+    --spacing-8: 0.5rem;    /* 8px */
+  --spacing-16: 1rem;     /* 16px */
+  --spacing-24: 1.5rem;   /* 24px */
+  --spacing-32: 2rem;     /* 32px */
+  --spacing-40: 2.5rem;   /* 40px */
+  --spacing-48: 3rem;     /* 48px */
+  --spacing-56: 3.5rem;   /* 56px */
+  --spacing-64: 4rem;     /* 64px */
+  --spacing-72: 4.5rem;   /* 72px */
+  --spacing-80: 5rem;     /* 80px */
+  --spacing-96: 6rem;     /* 96px */
+  --spacing-112: 7rem;    /* 112px */
+  --spacing-128: 8rem;    /* 128px */
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: var(--color-background);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-24);
+    max-width: 1200px;
+    margin: 0 auto;
+    
+}
+
+.header__logo-link {
+    display: flex;
+}
+
+.header__logo-img {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+}
+
+.header__nav {
+    display: flex;
+    align-items: center;
+    
+}
+
+.header__list {
+    display: flex;
+    gap: var(--spacing-32);
+    list-style: none;
+
+}
+
+.header__item {
+    width: auto;
+    text-align: center;
+    border-bottom: var(--spacing-32);
+}
+
+.header__link {
+    position: relative;
+    display: inline-block;
+    padding: 4px;
+    text-decoration: none;
+    color: var(--color-background-btn);
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 700;
+    overflow: hidden;
+    
+}
+
+.header__link::after {
+    content:"";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: aliceblue;
+    transform: translateX(101%);
+    transition: transform 0.3s ease;
+
+
+}
+
+.header__link:hover::after {
+    transform: translatex(0);
+}
+
+.header__btn-secondary {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-decoration: none;
+    padding: var(--spacing-16) var(--spacing-32);
+    background-color: var(--color-background-btn);
+    border-radius: 8px;
+    color: white;
+    transition: background-color 0.3s ease, color 0.3s ease, border 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.header__btn-secondary:hover {
+    background-color: var(--color-background);
+    color: var(--color-title);
+    border: 1px solid var(--color-background-btn);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.hero__container {
+  flex: 1;
+}
+
+.hero__title {
+  font-size: 2.5rem;
+  font-family: var(--font-Headings);
+  margin-bottom: var(--spacing-16);
+}
+
+.hero__subtitle {
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+  font-family: var(--font-body);
+  color: var(--color-background-btn);
+}
+
+/* Agrupa o botão e a seta para facilitar o posicionamento */
+.hero__cta-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.hero__bnt-primary {
+  display: inline-block;
+  font-family: var(--font-body);
+  padding: var(--spacing-16) var(--spacing-32);
+  background-color: var(--color-background-btn);
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.hero__bnt-primary:hover {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-background-btn);
+    color: var(--color-background-btn);
+}
+
+
+/* Posiciona a seta em relação ao botão */
+.hero__img-arrow {
+  position: absolute;
+  left: 200%; /* Joga a seta para a direita do botão */
+  top: 180%;
+  transform: translateY(-50%); /* Centraliza na vertical com o botão */
+  width: 200px; /* Ajuste conforme o tamanho da sua seta */
+}
+
+.hero__img-main {
+  flex: 1;
+}
+
+.hero__img-main img {
+  width: 90%;
+  height: 500px;
+  object-fit: cover; /* Evita que a imagem fique esticada ou achatada */
+  display: block;
+  border-radius: 20px;
+  border: 10px solid var(--color-background-btn);
+}
