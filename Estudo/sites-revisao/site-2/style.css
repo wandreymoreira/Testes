@@ -10,6 +10,14 @@
     --color-title: #1F1F1F;
     --color-background-btn: #1F1F1F;
     --color-background-white: #FEFAF6;
+
+    --color-card-2: #6788FC;
+    --color-card-3: #FC9167;
+    --color-card-4: #F323FF;
+    --color-card-5: #FC6767;
+    --color-card-6: #87FC67;
+
+    --bnt-budget: #3D991C;
     
     --spacing-8: 0.5rem;    /* 8px */
   --spacing-16: 1rem;     /* 16px */
@@ -137,6 +145,7 @@ display: flex;
 }
 
 .hero__wrapper {
+  max-width: 1200px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -218,7 +227,10 @@ display: flex;
 }
 
 .service__title {
-
+  text-align: center;
+  margin: var(--spacing-48) 0;
+  font-family: var(--font-Headings);
+  font-size: 3rem;
 }
 
 .service__container-cards {
@@ -229,15 +241,24 @@ display: flex;
 
 
 .service__card {
-
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
 }
 
 .service__card:hover {
-
+transform: translateY(-6px);
 }
 
 .service__card-img-box {
-
+height: 200px;
+padding: var(--spacing-24);
+display: flex;
+align-items: center;
+justify-content: center;
 }
 
 .service__card-img-box--amarelo {
@@ -245,45 +266,82 @@ display: flex;
 }
 
 .service__card-img-box--azul {
-
+background-color: var(--color-card-2);
 }
 
 .service__card-img-box--verde {
-
+background-color: var(--color-card-3);
 }
 
 .service__card-img-box--roxo {
-
+background-color: var(--color-card-4);
 }
 
 .service__card-img-box--laranja {
-
+background-color: var(--color-card-5);
 }
 
 .service__card-img-box--rosa {
-
+background-color: var(--color-card-6);
 }
 
 .service__card-img {
+max-width: 150px;
+max-height: 100%;
+object-fit: contain;
+
 
 }
 
 .service__card-content {
-
+padding: var(--spacing-32);
+display: flex;
+flex-direction: column;
+flex: 1;
 }
 
 .service__card-title {
-
+font-family: var(--font-Headings);
+font-size: 1.5rem;
+margin-bottom: var(--spacing-16);
 }
 
 .service__card-desc {
-
+font-family: var(--font-body);
+margin-bottom: var(--spacing-24);
+line-height: 1.701rem;
 }
 
 .service__card-btn {
-
+display: inline-block;
+text-decoration: none;
+margin-top: auto;
+padding: 1rem;
+background-color: var(--bnt-budget);
+text-align: center;
+color: #FFFFFF;
+font-family: var(--font-body);
+font-weight: 700;
+border-radius: 15px;
 }
 
 .service__card-btn:hover {
+background-color: var(--color-background-btn);
+}
 
+
+
+
+
+
+@media (max-width: 992px) {
+  .service__container-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .service__container-cards {
+    grid-template-columns: 1fr;
+  }
 }
