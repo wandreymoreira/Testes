@@ -39,8 +39,20 @@
             </div>
             <div class="hero__img-main">
                 <img src="img/hero-img-primcipal.jpg" alt="">
+                <div class="selo-vidro">
+    <span>+100% Foco em Resultados</span>
+  </div>
             </div>
         </div>
+<a href="https://wa.me." 
+   target="_blank" 
+   aria-label="Falar no WhatsApp" 
+   class="btn-whatsapp-flutuante">
+  <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
+    <path d="M16 2.1c-7.7 0-13.9 6.2-13.9 13.9 0 2.4.6 4.8 1.8 6.9L2 30l7.3-1.9c2 1.1 4.3 1.7 6.7 1.7 7.7 0 13.9-6.2 13.9-13.9S23.7 2.1 16 2.1zm0 25.4c-2.1 0-4.2-.6-6-1.6l-.4-.3-4.4 1.2 1.2-4.3-.3-.4c-1.2-1.9-1.8-4-1.8-6.2 0-6.4 5.2-11.6 11.6-11.6s11.6 5.2 11.6 11.6-5.2 11.6-11.5 11.6zm6.4-8.7c-.3-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.4-.2.2-.4.3-.7.1-.3-.2-1.5-.5-2.8-1.7-1-.9-1.7-2.1-1.9-2.4-.2-.3 0-.5.2-.7.1-.1.3-.4.5-.6.2-.2.2-.3.3-.6.1-.2.1-.4 0-.6-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.1-.4-.2-.7-.4z"/>
+  </svg>
+</a>
+
 
     </section>
 <section class="service">
@@ -51,7 +63,7 @@
         <div class="service__container-cards">
 
             <!-- CARD 1 -->
-            <div class="service__card">
+            <div class="service__card revelar">
                 <div class="service__card-img-box service__card-img-box--amarelo">
                     <img class="service__card-img" src="img/www-site.png" alt="Ilustração de site">
                 </div>
@@ -126,7 +138,95 @@
 
     </div>
 </section>
-</main>
+
+<section class="numeros">
+  <div class="numeros__container">
     
+    <div class="numero-item">
+      <span class="contador" data-alvo="500">0</span>
+      <p>Projetos entregues</p>
+    </div>
+
+    <div class="numero-item">
+      <span class="contador" data-alvo="120">0</span>
+      <p>Clientes satisfeitos</p>
+    </div>
+
+    <div class="numero-item">
+      <span class="contador" data-alvo="5">0</span>
+      <p>Anos de experiência</p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+    <script>
+        // Seleciona todos os elementos com a classe "revelar"
+const elementosParaRevelar = document.querySelectorAll('.revelar');
+
+// Cria o observador que vigia quando o elemento entra na tela
+const observador = new IntersectionObserver((entradas) => {
+  entradas.forEach((entrada) => {
+    // Se o elemento apareceu na tela
+    if (entrada.isIntersecting) {
+      entrada.target.classList.add('ativo');
+      // Para de vigiar depois que já apareceu (evita ficar piscando)
+      observador.unobserve(entrada.target);
+    }
+  });
+}, {
+  threshold: 0.15 // Dispara quando 15% do card já estiver visível na tela
+});
+
+// Manda o observador vigiar cada elemento
+elementosParaRevelar.forEach((elemento) => {
+  observador.observe(elemento);
+});
+
+const contadores = document.querySelectorAll('.contador');
+
+const animarContador = (elemento) => {
+  // Pega o número final guardado no HTML (ex: 500)
+  const alvo = Number(elemento.getAttribute('data-alvo'));
+  // Define em quantos passos a animação vai acontecer (quanto maior, mais devagar)
+  const velocidade = 100; 
+  const incremento = alvo / velocidade;
+
+  let valorAtual = 0;
+
+  const atualizarNumero = () => {
+    valorAtual += incremento;
+
+    if (valorAtual < alvo) {
+      // Arredonda para cima para não mostrar números quebrados (ex: 12.45)
+      elemento.innerText = Math.ceil(valorAtual);
+      requestAnimationFrame(atualizarNumero); // Roda suavemente a 60fps
+    } else {
+      // Garante que termine exatamente no número exato do data-alvo
+      elemento.innerText = alvo;
+    }
+  };
+
+  atualizarNumero();
+};
+
+// Vigia quando os números entram na tela ao rolar
+const observadorNumeros = new IntersectionObserver((entradas) => {
+  entradas.forEach((entrada) => {
+    if (entrada.isIntersecting) {
+      animarContador(entrada.target);
+      observadorNumeros.unobserve(entrada.target); // Roda apenas uma vez
+    }
+  });
+}, {
+  threshold: 0.5 // Começa quando metade do bloco estiver visível
+});
+
+contadores.forEach((contador) => {
+  observadorNumeros.observe(contador);
+});
+
+    </script>
 </body>
 </html>
